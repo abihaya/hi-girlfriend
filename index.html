@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 21st Birthday, Farida Nur Haritsa! ✨</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond, Great Vibes, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: {
+              50: '#fff5f7',
+              100: '#ffe4ea',
+              200: '#fecdd7',
+              300: '#fda4b8',
+              400: '#fb7192',
+              500: '#e84a70',
+            },
+            rosegold: {
+              light: '#f3d5cf',
+              DEFAULT: '#c88d87',
+              dark: '#a56761',
+            },
+            ivory: '#fffaf7',
+            burgundy: {
+              soft: '#823b4e',
+              deep: '#5c2334',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Global Soft Coquette Background */
+    body {
+      background: linear-gradient(135deg, #fffaf7 0%, #fff0f3 45%, #fce7ee 100%);
+      color: #5c2334;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 35px -10px rgba(130, 59, 78, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(200, 141, 135, 0.35);
+      box-shadow: 0 4px 15px rgba(130, 59, 78, 0.08);
+    }
+
+    /* Bokeh Background Orbs */
+    .bokeh {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatBokeh 14s ease-in-out infinite alternate;
+    }
+    @keyframes floatBokeh {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(30px, -40px) scale(1.12); }
+    }
+
+    /* Floating Hearts & Sparkles Canvas */
+    #ambientCanvas, #confettiCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #ambientCanvas { z-index: 1; }
+    #confettiCanvas { z-index: 60; }
+
+    /* Opening Envelope Overlay */
+    #envelopeOverlay {
+      transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.9s ease;
+    }
+    #envelopeOverlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .envelope-letter {
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s;
+    }
+    .envelope-wrapper.open .envelope-letter {
+      transform: translateY(-75px);
+    }
+    .heart-seal {
+      animation: pulseSeal 2s infinite ease-in-out;
+    }
+    @keyframes pulseSeal {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); box-shadow: 0 6px 20px rgba(232, 74, 112, 0.4); }
+      50% { transform: translate(-50%, -50%) scale(1.08); box-shadow: 0 8px 28px rgba(232, 74, 112, 0.65); }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Letter Paper Texture */
+    .letter-paper {
+      background-color: #fffdfa;
+      background-image: linear-gradient(to bottom, transparent 31px, rgba(200, 141, 135, 0.14) 32px);
+      background-size: 100% 32px;
+      border: 1px solid rgba(200, 141, 135, 0.3);
+      box-shadow: 0 18px 40px -12px rgba(92, 35, 52, 0.12), 0 0 0 6px rgba(255, 255, 255, 0.65);
+    }
+
+    /* 3D Flip Cards for 21 Reasons */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-card-front, .flip-card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.25rem;
+    }
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Candle Flame Animation */
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flicker 0.18s infinite alternate ease-in-out;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.95; }
+      100% { transform: scale(1.08, 0.96) rotate(2deg); opacity: 1; }
+    }
+    .candle-flame.extinguished {
+      opacity: 0;
+      transform: scale(0.2) translateY(8px);
+      animation: none;
+    }
+
+    /* Candle Smoke Animation */
+    .smoke-puff {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .smoke-puff.active {
+      animation: riseSmoke 2.2s ease-out forwards;
+    }
+    @keyframes riseSmoke {
+      0% { opacity: 0.7; transform: translateY(0) scale(0.6); }
+      50% { opacity: 0.4; transform: translateY(-28px) translateX(6px) scale(1.3); }
+      100% { opacity: 0; transform: translateY(-60px) translateX(-4px) scale(2); }
+    }
+
+    /* Polaroid Frame */
+    .polaroid {
+      background: #ffffff;
+      padding: 12px 12px 42px 12px;
+      border-radius: 6px;
+      box-shadow: 0 14px 30px -8px rgba(92, 35, 52, 0.16);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    }
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.03) !important;
+      box-shadow: 0 22px 40px -10px rgba(92, 35, 52, 0.24);
+      z-index: 10;
+    }
+
+    /* Shimmer Text */
+    .shimmer-text {
+      background: linear-gradient(90deg, #5c2334 0%, #c88d87 35%, #e84a70 50%, #c88d87 65%, #5c2334 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    /* Coupon Perforated Edge */
+    .coupon-card {
+      position: relative;
+      background: linear-gradient(135deg, #ffffff 0%, #fff4f6 100%);
+      border: 1.5px dashed rgba(200, 141, 135, 0.55);
+      transition: all 0.35s ease;
+    }
+    .coupon-card.claimed {
+      background: linear-gradient(135deg, #fdf2f4 0%, #fce4ea 100%);
+      border-style: solid;
+      border-color: #e84a70;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blush-200 selection:text-burgundy-deep">
+
+  <!-- Decorative Soft Bokeh Orbs -->
+  <div class="bokeh w-72 h-72 bg-blush-200 top-[-40px] left-[-60px]"></div>
+  <div class="bokeh w-80 h-80 bg-rosegold-light bottom-[10%] right-[-80px]" style="animation-delay: -5s;"></div>
+  <div class="bokeh w-64 h-64 bg-pink-200 top-[45%] left-[10%]" style="animation-delay: -9s;"></div>
+
+  <!-- Ambient Floating Hearts & Sparkles Canvas -->
+  <canvas id="ambientCanvas"></canvas>
+  <!-- Confetti Burst Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Floating Music Controller (Top Right) -->
+  <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+    <button id="musicToggle" onclick="toggleMusic()" class="glass-pill px-4 py-2 rounded-full flex items-center gap-2 text-xs sm:text-sm font-medium text-burgundy-deep hover:bg-white/90 transition active:scale-95" title="Putar / Jeda Musik">
+      <span id="musicIcon" class="flex items-center justify-center w-5 h-5 text-blush-500">
+        <!-- Play/Pause SVG injected dynamically -->
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+      </span>
+      <span id="musicLabel" class="hidden sm:inline">Musik: Mati</span>
+    </button>
+  </div>
+
+  <!-- Opening Splash Screen / Envelope Overlay -->
+  <div id="envelopeOverlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 bg-gradient-to-br from-[#fff5f7] via-[#fdecef] to-[#f8dce3]">
+    <!-- Subtle Ribbon Bow Top -->
+    <div class="mb-6 text-center">
+      <span class="inline-block px-4 py-1 rounded-full glass-pill text-[11px] uppercase tracking-[0.22em] text-burgundy-soft font-semibold mb-3">
+        A Special Delivery For You
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy-deep">
+        Untuk <span class="gf-name">Farida Nur Haritsa</span>
+      </h2>
+    </div>
+
+    <!-- Envelope Graphic -->
+    <div id="envelopeWrapper" class="envelope-wrapper relative w-[300px] sm:w-[340px] h-[200px] sm:h-[220px] cursor-pointer group" onclick="openSurprise()">
+      <!-- Envelope Back -->
+      <div class="absolute inset-0 bg-[#f7d9e0] rounded-xl shadow-2xl border border-white/80"></div>
+
+      <!-- Inner Letter Peeking Out -->
+      <div class="envelope-letter absolute left-4 right-4 top-3 bottom-3 bg-[#fffdfa] rounded-lg shadow-md border border-rosegold/30 flex flex-col items-center justify-center p-4 text-center z-10">
+        <span class="font-script text-3xl text-blush-500">Happy 21st!</span>
+        <p class="text-[11px] text-burgundy-soft mt-1 tracking-wider uppercase">Farida • Chapter 21</p>
+      </div>
+
+      <!-- Envelope Front Pocket (SVG) -->
+      <svg viewBox="0 0 340 220" class="absolute inset-0 w-full h-full z-20 pointer-events-none drop-shadow-sm">
+        <path d="M0,12 Q0,0 12,0 L170,125 L328,0 Q340,0 340,12 L340,208 Q340,220 328,220 L12,220 Q0,220 0,208 Z" fill="#fae6eb" stroke="#ffffff" stroke-width="1.5"/>
+        <path d="M0,220 L170,115 L340,220" fill="#fceef2" stroke="#f2cfd7" stroke-width="1"/>
+      </svg>
+
+      <!-- Envelope Top Flap -->
+      <div class="envelope-flap absolute top-0 left-0 w-full h-[125px] z-30 pointer-events-none">
+        <svg viewBox="0 0 340 125" class="w-full h-full drop-shadow-md">
+          <path d="M0,12 Q0,0 12,0 L328,0 Q340,0 340,12 L170,122 Z" fill="#f5d0da" stroke="#ffffff" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <!-- Heart Wax Seal Button -->
+      <button type="button" class="heart-seal absolute top-[54%] left-1/2 w-14 h-14 rounded-full bg-gradient-to-br from-blush-400 to-blush-500 text-white z-40 flex items-center justify-center border-2 border-white/90 focus:outline-none">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 drop-shadow">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </button>
+    </div>
+
+    <button onclick="openSurprise()" class="mt-10 px-8 py-3.5 rounded-full bg-gradient-to-r from-burgundy-soft via-blush-500 to-rosegold-dark text-white font-medium text-sm sm:text-base shadow-xl shadow-blush-300/50 hover:shadow-blush-400/60 hover:-translate-y-0.5 active:scale-95 transition flex items-center gap-2">
+      <span>Buka Kejutan ✨</span>
+    </button>
+    <p class="mt-3 text-xs text-burgundy-soft/80">Klik amplop atau tombol untuk membuka (dengan musik lembut)</p>
+  </div>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+
+    <!-- 1. Hero Section -->
+    <section class="min-h-[92vh] flex flex-col items-center justify-center text-center pt-16 pb-12">
+      <!-- Elegant Coquette Ribbon Bow SVG -->
+      <div class="mb-5 reveal">
+        <svg width="84" height="54" viewBox="0 0 120 75" fill="none" class="mx-auto drop-shadow-sm">
+          <path d="M58 36C44 12 10 8 10 28C10 46 38 44 58 36Z" fill="#fda4b8" fill-opacity="0.55" stroke="#c88d87" stroke-width="1.8"/>
+          <path d="M62 36C76 12 110 8 110 28C110 46 82 44 62 36Z" fill="#fda4b8" fill-opacity="0.55" stroke="#c88d87" stroke-width="1.8"/>
+          <path d="M56 38C48 52 34 62 24 68" stroke="#c88d87" stroke-width="2" stroke-linecap="round"/>
+          <path d="M64 38C72 52 86 62 96 68" stroke="#c88d87" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="60" cy="36" r="7" fill="#e84a70" stroke="#ffffff" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-xs uppercase tracking-[0.2em] font-semibold text-burgundy-soft mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-blush-500 animate-ping"></span>
+        Chapter 21 • Special Edition
+      </div>
+
+      <h1 class="reveal font-serif text-5xl sm:text-6xl md:text-7xl font-bold leading-[1.08] tracking-tight shimmer-text mb-4">
+        Happy 21st Birthday,<br>
+        <span class="font-script font-normal text-6xl sm:text-7xl md:text-8xl text-blush-500 block mt-2 gf-name">Farida!</span>
+      </h1>
+
+      <p class="reveal max-w-xl mx-auto text-sm sm:text-base text-burgundy-soft/90 leading-relaxed font-normal mb-9 px-2">
+        Selamat memasuki usia 21 tahun, <span class="gf-name font-semibold text-burgundy-deep">Farida Nur Haritsa</span>.
+        Semoga di babak baru ini, langkahmu selalu ringan, hatimu selalu hangat, dan bahagia tak pernah jauh darimu.
+      </p>
+
+      <div class="reveal flex flex-wrap items-center justify-center gap-3">
+        <a href="#surat-cinta" class="px-7 py-3 rounded-full bg-gradient-to-r from-blush-400 to-blush-500 text-white text-sm font-medium shadow-lg shadow-blush-300/60 hover:-translate-y-0.5 transition active:scale-95">
+          Baca Surat Kecilku 💌
+        </a>
+        <a href="#kue-ulang-tahun" class="px-7 py-3 rounded-full glass-pill text-burgundy-deep text-sm font-medium hover:bg-white/90 transition active:scale-95">
+          Tiup Lilin 21 🎂
+        </a>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <div class="mt-14 animate-bounce text-rosegold">
+        <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. Surat Cinta Interaktif -->
+    <section id="surat-cinta" class="py-14 sm:py-20 reveal">
+      <div class="text-center mb-10">
+        <span class="font-script text-3xl sm:text-4xl text-blush-500">A Letter For You</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy-deep mt-1">Surat Kecil di Usia 21</h2>
+      </div>
+
+      <div class="relative max-w-2xl mx-auto">
+        <!-- Wax Heart Seal Decoration -->
+        <div class="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-gradient-to-br from-blush-400 to-burgundy-soft text-white shadow-lg flex items-center justify-center border-2 border-white z-20">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <article class="letter-paper rounded-2xl px-6 sm:px-10 pt-12 pb-10 text-burgundy-deep leading-8 text-sm sm:text-[15.5px]">
+          <p class="font-serif italic text-xl font-semibold text-burgundy-soft mb-4">
+            Hai <span class="gf-name">Farida</span>,
+          </p>
+
+          <p class="mb-4">
+            Selamat ulang tahun yang ke-21. Rasanya luar biasa sekali melihatmu bertumbuh menjadi perempuan yang semakin dewasa, bijaksana, dan penuh cahaya. Usia 21 sering dibilang sebagai awal dari banyak hal besar—dan aku yakin, dunia punya banyak sekali hal baik yang sedang menunggu untuk kamu jemput.
+          </p>
+
+          <p class="mb-4">
+            Terima kasih sudah selalu menjadi tempat pulang yang nyaman, terima kasih untuk setiap tawa kecil, cerita-cerita random di tengah malam, dan kesabaranmu menghadapi segala kurangku. Aku sangat bangga pada semua proses yang sudah kamu lalui sampai hari ini, termasuk saat kamu tetap bertahan di hari-hari yang terasa berat.
+          </p>
+
+          <p class="mb-6">
+            Di usiamu yang baru ini, aku berdoa semoga kesehatan selalu menyertaimu, impian-impianmu perlahan terwujud satu per satu, dan kamu tidak pernah merasa sendirian. Apa pun yang menanti di depan, aku ingin terus ada di sampingmu—merayakan setiap menangmu dan menggenggam tanganmu saat lelah.
+          </p>
+
+          <div class="flex items-end justify-between pt-4 border-t border-rosegold/25">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-burgundy-soft/75">Dengan penuh cinta,</p>
+              <p class="font-script text-3xl text-blush-500 mt-1">Yang Selalu Menyayangimu</p>
+            </div>
+            <span class="text-xs font-medium text-rosegold-dark bg-blush-50 px-3 py-1 rounded-full border border-blush-200">
+              16 • 12 • 2026
+            </span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. 21 Hal Tentangmu yang Aku Cinta (Interactive Flip Cards) -->
+    <section id="alasan-cinta" class="py-14 sm:py-20 reveal">
+      <div class="text-center mb-8">
+        <span class="font-script text-3xl sm:text-4xl text-blush-500">21 Little Things</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy-deep mt-1">
+          21 Hal Tentangmu yang Aku Cinta
+        </h2>
+        <p class="text-xs sm:text-sm text-burgundy-soft/85 mt-2">
+          Ketuk atau klik kartu untuk membuka alasan manisnya ✨
+        </p>
+      </div>
+
+      <!-- Controls: Filter & Shuffle -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <button onclick="filterReasons('all')" data-filter="all" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-burgundy-soft text-white shadow transition">
+          Semua (21)
+        </button>
+        <button onclick="filterReasons('sifat')" data-filter="sifat" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium glass-pill text-burgundy-deep hover:bg-white transition">
+          Sifatmu
+        </button>
+        <button onclick="filterReasons('momen')" data-filter="momen" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium glass-pill text-burgundy-deep hover:bg-white transition">
+          Momen Kita
+        </button>
+        <button onclick="filterReasons('manis')" data-filter="manis" class="filter-btn px-4 py-1.5 rounded-full text-xs font-medium glass-pill text-burgundy-deep hover:bg-white transition">
+          Hal Kecil
+        </button>
+        <button onclick="shuffleReasons()" class="px-4 py-1.5 rounded-full text-xs font-medium bg-blush-100 text-burgundy-deep border border-blush-200 hover:bg-blush-200 transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Acak Kartu
+        </button>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="reasonsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <!-- Generated dynamically by JavaScript -->
+      </div>
+    </section>
+
+    <!-- 4. Kue Ulang Tahun 21 Interaktif (Tiup Lilin) -->
+    <section id="kue-ulang-tahun" class="py-14 sm:py-20 reveal">
+      <div class="glass-card rounded-3xl p-7 sm:p-12 text-center max-w-2xl mx-auto">
+        <span class="font-script text-3xl sm:text-4xl text-blush-500">Make a Wish</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy-deep mt-1 mb-2">
+          Saatnya Tiup Lilin ke-21
+        </h2>
+        <p class="text-xs sm:text-sm text-burgundy-soft/85 mb-8">
+          Pejamkan mata sejenak, ucapkan satu harapan terbaikmu, lalu tekan tombol di bawah ini.
+        </p>
+
+        <!-- SVG Birthday Cake with Number 21 Candles -->
+        <div class="relative w-[240px] sm:w-[270px] mx-auto mb-8 select-none">
+          <svg viewBox="0 0 260 220" class="w-full h-auto drop-shadow-lg">
+            <!-- Smoke puffs -->
+            <circle id="smoke1" class="smoke-puff" cx="107" cy="48" r="8" fill="#e2d5d8"/>
+            <circle id="smoke2" class="smoke-puff" cx="152" cy="48" r="8" fill="#e2d5d8" style="animation-delay: 0.15s;"/>
+
+            <!-- Candle "2" -->
+            <g transform="translate(88, 56)">
+              <rect x="14" y="42" width="10" height="20" rx="2" fill="#f7d5dc" stroke="#c88d87" stroke-width="1"/>
+              <text x="19" y="44" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="44" font-weight="700" fill="#e84a70" stroke="#fff" stroke-width="1.5">2</text>
+              <!-- Wick -->
+              <line x1="19" y1="8" x2="19" y2="16" stroke="#5c2334" stroke-width="2" stroke-linecap="round"/>
+              <!-- Flame -->
+              <g id="flame1" class="candle-flame">
+                <path d="M19,-14 C27,-2 26,9 19,10 C12,9 11,-2 19,-14 Z" fill="#ffb703"/>
+                <path d="M19,-6 C23,0 22,7 19,8 C16,7 15,0 19,-6 Z" fill="#fff3b0"/>
+              </g>
+            </g>
+
+            <!-- Candle "1" -->
+            <g transform="translate(133, 56)">
+              <rect x="14" y="42" width="10" height="20" rx="2" fill="#f7d5dc" stroke="#c88d87" stroke-width="1"/>
+              <text x="19" y="44" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="44" font-weight="700" fill="#e84a70" stroke="#fff" stroke-width="1.5">1</text>
+              <!-- Wick -->
+              <line x1="19" y1="8" x2="19" y2="16" stroke="#5c2334" stroke-width="2" stroke-linecap="round"/>
+              <!-- Flame -->
+              <g id="flame2" class="candle-flame" style="animation-delay: 0.08s;">
+                <path d="M19,-14 C27,-2 26,9 19,10 C12,9 11,-2 19,-14 Z" fill="#ffb703"/>
+                <path d="M19,-6 C23,0 22,7 19,8 C16,7 15,0 19,-6 Z" fill="#fff3b0"/>
+              </g>
+            </g>
+
+            <!-- Cake Plate -->
+            <ellipse cx="130" cy="196" rx="112" ry="16" fill="#f3e5e8" stroke="#e2cbd0" stroke-width="1.5"/>
+            <ellipse cx="130" cy="192" rx="98" ry="11" fill="#ffffff"/>
+
+            <!-- Bottom Tier -->
+            <rect x="44" y="138" width="172" height="52" rx="14" fill="#fbd2dc"/>
+            <rect x="44" y="160" width="172" height="6" fill="#fff4f6" opacity="0.8"/>
+            <!-- Frosting drips bottom -->
+            <path d="M44,148 Q56,162 68,148 Q80,164 92,148 Q104,160 116,148 Q128,166 140,148 Q152,160 164,148 Q176,165 188,148 Q200,160 216,148 L216,138 L44,138 Z" fill="#fffafc"/>
+
+            <!-- Top Tier -->
+            <rect x="68" y="102" width="124" height="44" rx="12" fill="#f8b7c7"/>
+            <!-- Frosting drips top -->
+            <path d="M68,112 Q78,125 88,112 Q98,128 108,112 Q118,123 128,112 Q138,128 148,112 Q158,124 168,112 Q178,126 192,112 L192,102 Q192,96 184,96 L76,96 Q68,96 68,102 Z" fill="#ffffff"/>
+
+            <!-- Little Pearls & Hearts on Cake -->
+            <circle cx="80" cy="180" r="3.5" fill="#ffffff"/>
+            <circle cx="105" cy="180" r="3.5" fill="#e84a70" opacity="0.7"/>
+            <circle cx="130" cy="180" r="3.5" fill="#ffffff"/>
+            <circle cx="155" cy="180" r="3.5" fill="#e84a70" opacity="0.7"/>
+            <circle cx="180" cy="180" r="3.5" fill="#ffffff"/>
+          </svg>
+        </div>
+
+        <button id="blowBtn" onclick="blowCandles()" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-burgundy-soft via-blush-500 to-rosegold-dark text-white text-sm sm:text-base font-medium shadow-lg shadow-blush-300/60 hover:-translate-y-0.5 active:scale-95 transition">
+          Buat Permohonan & Tiup Lilin 🎂
+        </button>
+
+        <!-- Message revealed after blowing candles -->
+        <div id="wishMessage" class="hidden mt-6 p-5 rounded-2xl bg-blush-50 border border-blush-200 text-burgundy-deep">
+          <p class="font-script text-3xl text-blush-500 mb-1">Yeay! Happy 21st Birthday, Farida!</p>
+          <p class="text-sm leading-relaxed">
+            Semoga semua harapanmu di usia 21 terwujud dengan cara yang paling indah. Aku selalu mendukungmu dari belakang maupun sampingmu. 🤍
+          </p>
+          <button onclick="relightCandles()" class="mt-3 text-xs underline text-rosegold-dark hover:text-burgundy-deep">
+            Nyalakan lilin lagi
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Galeri Kenangan (Polaroid Style - 4 Foto Permanen) -->
+    <section id="galeri" class="py-14 sm:py-20 reveal">
+      <div class="text-center mb-10">
+        <span class="font-script text-3xl sm:text-4xl text-blush-500">Sweet Memories</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy-deep mt-1">
+          Galeri Kenangan Farida
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-6 px-2">
+        <!-- Polaroid 1 -->
+        <div class="polaroid" style="transform: rotate(-3deg);">
+          <div class="aspect-square w-full overflow-hidden rounded-sm bg-gradient-to-br from-blush-100 to-rose-200 flex items-center justify-center relative">
+            <img src="abid 4.jpg" alt="Farida tersenyum memegang minuman matcha" class="w-full h-full object-cover">
+          </div>
+          <p class="font-script text-2xl text-burgundy-deep text-center mt-3">Matcha Mood</p>
+        </div>
+
+        <!-- Polaroid 2 -->
+        <div class="polaroid" style="transform: rotate(2.5deg);">
+          <div class="aspect-square w-full overflow-hidden rounded-sm bg-gradient-to-br from-[#fde4ec] to-[#f3d5cf] flex items-center justify-center relative">
+            <img src="abid 3.jpg" alt="Farida berfoto di depan masjid putih" class="w-full h-full object-cover object-top">
+          </div>
+          <p class="font-script text-2xl text-burgundy-deep text-center mt-3">So Graceful</p>
+        </div>
+
+        <!-- Polaroid 3 -->
+        <div class="polaroid" style="transform: rotate(-2deg);">
+          <div class="aspect-square w-full overflow-hidden rounded-sm bg-gradient-to-br from-rose-100 to-blush-200 flex items-center justify-center relative">
+            <img src="abid 2.jpg" alt="Farida di gerbang Bukit Cendono" class="w-full h-full object-cover">
+          </div>
+          <p class="font-script text-2xl text-burgundy-deep text-center mt-3">Bukit Cendono</p>
+        </div>
+
+        <!-- Polaroid 4 -->
+        <div class="polaroid" style="transform: rotate(3deg);">
+          <div class="aspect-square w-full overflow-hidden rounded-sm bg-gradient-to-br from-[#fff0f3] to-[#f8d0da] flex items-center justify-center relative">
+            <img src="abid 1.jpg" alt="Farida menunjuk papan Mendaki Bersamamu" class="w-full h-full object-cover">
+          </div>
+          <p class="font-script text-2xl text-burgundy-deep text-center mt-3">Episode Favorit</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Kupon Spesial (Love Coupons) -->
+    <section id="kupon-cinta" class="py-14 sm:py-20 reveal">
+      <div class="text-center mb-10">
+        <span class="font-script text-3xl sm:text-4xl text-blush-500">Special Gift Vouchers</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy-deep mt-1">
+          Kupon Cinta Spesial
+        </h2>
+        <p class="text-xs sm:text-sm text-burgundy-soft/85 mt-2">
+          Berlaku seumur hidup! Klik kupon di bawah ini untuk mengklaimnya 💖
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Coupon 1 -->
+        <div onclick="claimCoupon(this)" class="coupon-card rounded-2xl p-6 cursor-pointer shadow-md hover:-translate-y-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl">🕯️</span>
+              <span class="coupon-badge text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full bg-blush-100 text-burgundy-soft">
+                Belum Diklaim
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-burgundy-deep mb-1">Makan Malam Romantis</h3>
+            <p class="text-xs text-burgundy-soft/90 leading-relaxed">
+              Bebas pilih restoran atau menu favoritmu, aku yang traktir dan jemput!
+            </p>
+          </div>
+          <p class="mt-4 pt-3 border-t border-rosegold/25 text-[11px] font-medium text-rosegold-dark coupon-hint">
+            Ketuk untuk klaim kupon →
+          </p>
+        </div>
+
+        <!-- Coupon 2 -->
+        <div onclick="claimCoupon(this)" class="coupon-card rounded-2xl p-6 cursor-pointer shadow-md hover:-translate-y-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl">🎬</span>
+              <span class="coupon-badge text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full bg-blush-100 text-burgundy-soft">
+                Belum Diklaim
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-burgundy-deep mb-1">Bebas Pilih Film & Cemilan</h3>
+            <p class="text-xs text-burgundy-soft/90 leading-relaxed">
+              Maraton film atau drakor pilihanmu lengkap dengan semua cemilan yang kamu mau.
+            </p>
+          </div>
+          <p class="mt-4 pt-3 border-t border-rosegold/25 text-[11px] font-medium text-rosegold-dark coupon-hint">
+            Ketuk untuk klaim kupon →
+          </p>
+        </div>
+
+        <!-- Coupon 3 -->
+        <div onclick="claimCoupon(this)" class="coupon-card rounded-2xl p-6 cursor-pointer shadow-md hover:-translate-y-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-2xl">🤍</span>
+              <span class="coupon-badge text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full bg-blush-100 text-burgundy-soft">
+                Belum Diklaim
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-burgundy-deep mb-1">Sehari Penuh Tanpa Ngambek</h3>
+            <p class="text-xs text-burgundy-soft/90 leading-relaxed">
+              Dijamin ekstra sabar, ekstra manja, dan selalu bilang "Iya Farida" seharian penuh.
+            </p>
+          </div>
+          <p class="mt-4 pt-3 border-t border-rosegold/25 text-[11px] font-medium text-rosegold-dark coupon-hint">
+            Ketuk untuk klaim kupon →
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="pt-12 pb-6 text-center reveal border-t border-rosegold/20 mt-8">
+      <p class="font-serif text-xl sm:text-2xl text-burgundy-deep mb-5">
+        Made with all my love for Farida's 21st birthday ❤️
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+        <button onclick="launchConfetti(110)" class="px-5 py-2.5 rounded-full bg-blush-100 text-burgundy-deep text-xs sm:text-sm font-medium border border-blush-200 hover:bg-blush-200 transition active:scale-95">
+          Putar Ulang Confetti 🎉
+        </button>
+        <button onclick="openNameModal()" class="px-5 py-2.5 rounded-full glass-pill text-burgundy-deep text-xs sm:text-sm font-medium hover:bg-white transition active:scale-95">
+          Ubah Nama Panggilan ✏️
+        </button>
+      </div>
+
+      <p class="text-[11px] text-burgundy-soft/65 tracking-wider uppercase">
+        Chapter 21 • Farida Nur Haritsa
+      </p>
+    </footer>
+  </main>
+
+  <!-- Modal Edit Nama Pacar -->
+  <div id="nameModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-burgundy-deep/30 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl border border-blush-100 text-center">
+      <h3 class="font-serif text-2xl font-bold text-burgundy-deep mb-1">Personalisasi Nama</h3>
+      <p class="text-xs text-burgundy-soft mb-4">Ubah nama panggilan jika diperlukan:</p>
+      <input id="nameInput" type="text" placeholder="Contoh: Farida" class="w-full px-4 py-2.5 rounded-xl border border-blush-200 focus:outline-none focus:border-blush-400 text-sm text-burgundy-deep text-center mb-4">
+      <div class="flex gap-2 justify-center">
+        <button onclick="closeNameModal()" class="px-5 py-2 rounded-full text-xs font-medium text-burgundy-soft bg-blush-50 hover:bg-blush-100 transition">Batal</button>
+        <button onclick="saveName()" class="px-6 py-2 rounded-full text-xs font-medium text-white bg-blush-500 hover:bg-blush-400 transition">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-burgundy-deep text-white text-xs sm:text-sm shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4">
+    Pesan
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. DATA: 21 HAL TENTANGMU YANG AKU CINTA
+    ========================================================================= */
+    const reasonsData = [
+      { id: 1, cat: 'manis', text: 'Senyummu yang selalu bisa memperbaiki hariku seburuk apa pun itu.' },
+      { id: 2, cat: 'sifat', text: 'Caramu mendengarkan ceritaku tanpa pernah membuatku merasa dihakimi.' },
+      { id: 3, cat: 'manis', text: 'Tawa recehmu yang menular dan selalu bikin suasana jadi hangat.' },
+      { id: 4, cat: 'sifat', text: 'Ketulusan hatimu dalam peduli pada orang-orang yang kamu sayang.' },
+      { id: 5, cat: 'momen', text: 'Obrolan random kita di malam hari yang selalu berakhir dengan tawa.' },
+      { id: 6, cat: 'sifat', text: 'Kesabaranmu saat menghadapi sikapku yang kadang keras kepala.' },
+      { id: 7, cat: 'manis', text: 'Mata berbinarmu setiap kali menceritakan hal yang paling kamu suka.' },
+      { id: 8, cat: 'momen', text: 'Rasa tenang yang aku rasakan setiap kali kita berjalan berdampingan.' },
+      { id: 9, cat: 'sifat', text: 'Semangatmu yang luar biasa dalam mengejar mimpi-mimpimu.' },
+      { id: 10, cat: 'manis', text: 'Pesan singkatmu yang sederhana tapi selalu berhasil bikin aku senyum sendiri.' },
+      { id: 11, cat: 'momen', text: 'Momen kita berbagi makanan dan berebut gigitan terakhir.' },
+      { id: 12, cat: 'sifat', text: 'Dewasanya cara berpikirmu saat kita menghadapi masalah bersama.' },
+      { id: 13, cat: 'manis', text: 'Suaramu yang selalu terdengar menenangkan di ujung telepon.' },
+      { id: 14, cat: 'momen', text: 'Setiap foto konyol yang kita ambil tanpa memedulikan gaya.' },
+      { id: 15, cat: 'sifat', text: 'Kebaikan kecil yang kamu lakukan bahkan saat tidak ada yang melihat.' },
+      { id: 16, cat: 'manis', text: 'Cara lucumu saat sedang bingung memilih makanan.' },
+      { id: 17, cat: 'momen', text: 'Pelukanmu yang selalu terasa seperti tempat pulang paling nyaman.' },
+      { id: 18, cat: 'sifat', text: 'Kepercayaan yang kamu berikan padaku setiap harinya.' },
+      { id: 19, cat: 'manis', text: 'Selera musik dan rekomendasi tontonanmu yang selalu keren.' },
+      { id: 20, cat: 'momen', text: 'Melihatmu bertumbuh menjadi versi terbaik dirimu di usia 21 ini.' },
+      { id: 21, cat: 'sifat', text: 'Karena kamu adalah Farida—satu-satunya yang paling aku sayang.' }
+    ];
+
+    let currentReasons = [...reasonsData];
+    let currentFilter = 'all';
+
+    function renderReasons() {
+      const grid = document.getElementById('reasonsGrid');
+      const filtered = currentFilter === 'all'
+        ? currentReasons
+        : currentReasons.filter(r => r.cat === currentFilter);
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="flip-card h-36 sm:h-40" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <!-- Front -->
+            <div class="flip-card-front glass-card flex flex-col items-center justify-center p-4 text-center hover:border-blush-300 transition">
+              <span class="font-serif text-3xl sm:text-4xl font-bold text-blush-500/90">#${item.id}</span>
+              <span class="text-[11px] text-burgundy-soft/75 mt-1 tracking-wide">Ketuk untuk buka</span>
+            </div>
+            <!-- Back -->
+            <div class="flip-card-back bg-gradient-to-br from-blush-400 to-burgundy-soft text-white flex items-center justify-center p-3.5 text-center shadow-lg">
+              <p class="text-xs sm:text-[13px] leading-snug font-medium">${item.text}</p>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterReasons(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.filter === cat) {
+          btn.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-medium bg-burgundy-soft text-white shadow transition';
+        } else {
+          btn.className = 'filter-btn px-4 py-1.5 rounded-full text-xs font-medium glass-pill text-burgundy-deep hover:bg-white transition';
+        }
+      });
+      renderReasons();
+    }
+
+    function shuffleReasons() {
+      for (let i = currentReasons.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [currentReasons[i], currentReasons[j]] = [currentReasons[j], currentReasons[i]];
+      }
+      renderReasons();
+      showToast('Urutan kartu sudah diacak ✨');
+    }
+
+    /* =========================================================================
+       2. WEB AUDIO API: SOFT MUSIC BOX / PIANO MELODY (No External Files)
+    ========================================================================= */
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let melodyTimer = null;
+    let noteIndex = 0;
+
+    // Gentle romantic music box arpeggio notes (Hz)
+    const melody = [
+      { freq: 523.25, dur: 0.7 }, // C5
+      { freq: 659.25, dur: 0.7 }, // E5
+      { freq: 783.99, dur: 0.7 }, // G5
+      { freq: 987.77, dur: 1.0 }, // B5
+      { freq: 880.00, dur: 0.7 }, // A5
+      { freq: 783.99, dur: 0.7 }, // G5
+      { freq: 659.25, dur: 1.1 }, // E5
+      { freq: 587.33, dur: 0.7 }, // D5
+      { freq: 659.25, dur: 0.7 }, // E5
+      { freq: 783.99, dur: 0.7 }, // G5
+      { freq: 659.25, dur: 1.2 }, // E5
+      { freq: 523.25, dur: 1.2 }, // C5
+    ];
+
+    function playNote(freq, duration) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.075, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration + 0.6);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.7);
+    }
+
+    function startMusic() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      isPlayingMusic = true;
+      updateMusicUI();
+
+      function nextNote() {
+        if (!isPlayingMusic) return;
+        const note = melody[noteIndex % melody.length];
+        playNote(note.freq, note.dur);
+        noteIndex++;
+        melodyTimer = setTimeout(nextNote, note.dur * 1000);
+      }
+      nextNote();
+    }
+
+    function stopMusic() {
+      isPlayingMusic = false;
+      clearTimeout(melodyTimer);
+      updateMusicUI();
+    }
+
+    function toggleMusic() {
+      if (isPlayingMusic) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    }
+
+    function updateMusicUI() {
+      const label = document.getElementById('musicLabel');
+      const icon = document.getElementById('musicIcon');
+      if (isPlayingMusic) {
+        label.textContent = 'Musik: Nyala';
+        icon.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 animate-pulse"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`;
+      } else {
+        label.textContent = 'Musik: Mati';
+        icon.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 opacity-50"><path d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-1.73L19.73 21 21 19.73 4.27 3zM14 7h4V3h-6v5.18l2 2V7z"/></svg>`;
+      }
+    }
+
+    /* =========================================================================
+       3. OPENING ENVELOPE SURPRISE
+    ========================================================================= */
+    let envelopeOpened = false;
+    function openSurprise() {
+      if (envelopeOpened) return;
+      envelopeOpened = true;
+      const wrapper = document.getElementById('envelopeWrapper');
+      const overlay = document.getElementById('envelopeOverlay');
+      wrapper.classList.add('open');
+      startMusic();
+
+      setTimeout(() => {
+        overlay.classList.add('opened');
+        launchConfetti(120);
+      }, 650);
+    }
+
+    /* =========================================================================
+       4. BIRTHDAY CAKE INTERACTION (BLOW CANDLES)
+    ========================================================================= */
+    function blowCandles() {
+      document.getElementById('flame1').classList.add('extinguished');
+      document.getElementById('flame2').classList.add('extinguished');
+
+      const s1 = document.getElementById('smoke1');
+      const s2 = document.getElementById('smoke2');
+      s1.classList.remove('active');
+      s2.classList.remove('active');
+      void s1.offsetWidth; // trigger reflow
+      s1.classList.add('active');
+      s2.classList.add('active');
+
+      document.getElementById('blowBtn').classList.add('hidden');
+      document.getElementById('wishMessage').classList.remove('hidden');
+      launchConfetti(140);
+    }
+
+    function relightCandles() {
+      document.getElementById('flame1').classList.remove('extinguished');
+      document.getElementById('flame2').classList.remove('extinguished');
+      document.getElementById('wishMessage').classList.add('hidden');
+      document.getElementById('blowBtn').classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       5. LOVE COUPONS
+    ========================================================================= */
+    function claimCoupon(el) {
+      if (el.classList.contains('claimed')) {
+        showToast('Kupon ini sudah kamu klaim ya, Farida 💖');
+        return;
+      }
+      el.classList.add('claimed');
+      const badge = el.querySelector('.coupon-badge');
+      const hint = el.querySelector('.coupon-hint');
+      badge.textContent = 'Terklaim 💖';
+      badge.className = 'coupon-badge text-[11px] uppercase tracking-wider font-semibold px-2.5 py-1 rounded-full bg-blush-500 text-white';
+      hint.textContent = '✓ Screenshot & kirim ke aku untuk tukarkan!';
+      launchConfetti(60);
+    }
+
+    /* =========================================================================
+       6. PERSONALIZE NAME MODAL
+    ========================================================================= */
+    function openNameModal() {
+      const modal = document.getElementById('nameModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('nameInput').focus();
+    }
+
+    function closeNameModal() {
+      const modal = document.getElementById('nameModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveName() {
+      const val = document.getElementById('nameInput').value.trim();
+      const finalName = val || 'Farida';
+      document.querySelectorAll('.gf-name').forEach(el => {
+        el.textContent = finalName;
+      });
+      closeNameModal();
+      showToast(`Nama diperbarui menjadi "${finalName}" ✨`);
+    }
+
+    /* =========================================================================
+       7. TOAST NOTIFICATION
+    ========================================================================= */
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+      }, 2600);
+    }
+
+    /* =========================================================================
+       8. AMBIENT FLOATING HEARTS & SPARKLES CANVAS
+    ========================================================================= */
+    const ambientCanvas = document.getElementById('ambientCanvas');
+    const aCtx = ambientCanvas.getContext('2d');
+    let ambientParticles = [];
+
+    function resizeCanvases() {
+      ambientCanvas.width = window.innerWidth;
+      ambientCanvas.height = window.innerHeight;
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function drawHeart(ctx, x, y, size, color, alpha) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.translate(x, y);
+      ctx.beginPath();
+      const topCurveHeight = size * 0.3;
+      ctx.moveTo(0, topCurveHeight);
+      ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+      ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.4, 0, size);
+      ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.4, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+      ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function initAmbient() {
+      ambientParticles = [];
+      const colors = ['#fda4b8', '#fb7192', '#f3d5cf', '#ffffff'];
+      for (let i = 0; i < 26; i++) {
+        ambientParticles.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          size: Math.random() * 10 + 6,
+          speedY: Math.random() * 0.45 + 0.2,
+          driftX: Math.random() * 0.4 - 0.2,
+          alpha: Math.random() * 0.45 + 0.15,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          isSparkle: i % 3 === 0
+        });
+      }
+    }
+
+    function animateAmbient() {
+      aCtx.clearRect(0, 0, ambientCanvas.width, ambientCanvas.height);
+      ambientParticles.forEach(p => {
+        p.y -= p.speedY;
+        p.x += p.driftX;
+        if (p.y < -20) {
+          p.y = ambientCanvas.height + 20;
+          p.x = Math.random() * ambientCanvas.width;
+        }
+        if (p.isSparkle) {
+          aCtx.save();
+          aCtx.globalAlpha = p.alpha;
+          aCtx.fillStyle = p.color;
+          aCtx.beginPath();
+          aCtx.arc(p.x, p.y, p.size / 4, 0, Math.PI * 2);
+          aCtx.fill();
+          aCtx.restore();
+        } else {
+          drawHeart(aCtx, p.x, p.y, p.size, p.color, p.alpha);
+        }
+      });
+      requestAnimationFrame(animateAmbient);
+    }
+
+    /* =========================================================================
+       9. CONFETTI HEART BURST CANVAS
+    ========================================================================= */
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettis = [];
+
+    function launchConfetti(count = 90) {
+      const colors = ['#e84a70', '#fda4b8', '#f3d5cf', '#c88d87', '#ffffff', '#ffd166'];
+      for (let i = 0; i < count; i++) {
+        confettis.push({
+          x: Math.random() * confettiCanvas.width,
+          y: -20 - Math.random() * 100,
+          size: Math.random() * 10 + 7,
+          vx: Math.random() * 4 - 2,
+          vy: Math.random() * 3.5 + 2.5,
+          rot: Math.random() * Math.PI * 2,
+          vRot: Math.random() * 0.1 - 0.05,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          isHeart: Math.random() > 0.4,
+          alpha: 1
+        });
+      }
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettis = confettis.filter(c => c.alpha > 0.02 && c.y < confettiCanvas.height + 40);
+      confettis.forEach(c => {
+        c.x += c.vx;
+        c.y += c.vy;
+        c.rot += c.vRot;
+        if (c.y > confettiCanvas.height * 0.72) c.alpha -= 0.015;
+
+        if (c.isHeart) {
+          drawHeart(cCtx, c.x, c.y, c.size, c.color, c.alpha);
+        } else {
+          cCtx.save();
+          cCtx.globalAlpha = c.alpha;
+          cCtx.translate(c.x, c.y);
+          cCtx.rotate(c.rot);
+          cCtx.fillStyle = c.color;
+          cCtx.fillRect(-c.size / 2, -c.size / 4, c.size, c.size / 2);
+          cCtx.restore();
+        }
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+
+    /* =========================================================================
+       10. SCROLL REVEAL & INIT
+    ========================================================================= */
+    window.addEventListener('resize', resizeCanvases);
+    window.onload = function() {
+      resizeCanvases();
+      initAmbient();
+      animateAmbient();
+      animateConfetti();
+      renderReasons();
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    };
+  </script>
+</body>
+</html>
